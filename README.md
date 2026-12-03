@@ -2,6 +2,12 @@
 
 [The beekeeb Toucan2 Keyboard](https://beekeeb.com/introducing-toucan2/) is a wireless split 42-key column‑stagger keyboard that a display and a trackpad, with an aggressive stagger on the pinky columns.
 
+## Keymap
+
+![Toucan2 keymap](keymap-drawer/toucan.svg)
+
+`config/toucan.keymap` の変更を main に push すると、GitHub Actions ([draw-keymaps.yml](.github/workflows/draw-keymaps.yml)) が上図を自動更新します。
+
 # Customizations
 
 - **Keymap**: [config/toucan.keymap](config/toucan.keymap)
