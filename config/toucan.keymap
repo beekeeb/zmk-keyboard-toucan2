@@ -13,7 +13,7 @@
 //   combos (BASE only): W+E=TAB, L+;=', .+/=\, M+,=+
 // While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
 // The middle right thumb stays SHIFT for shift-click.
-// BT layer: Q is the left half's bootloader, the inner right thumb is the right half's bootloader.
+// BT layer: W unlocks ZMK Studio, Q is the left half's bootloader, the inner right thumb is the right half's bootloader.
 // Layer indexes match moNa2. boards/shields/toucan/toucan.dtsi refers to MOUSE (5) and SCROLL (6).
 //
 // Key positions:
@@ -142,7 +142,7 @@
         layer_4 {
             display-name = "BT";
             bindings = <
-&bootloader  &trans  &trans  &trans  &trans      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4
+&bootloader  &studio_unlock  &trans  &trans  &trans      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4
 &trans  &trans  &trans  &trans  &trans      &trans        &trans        &trans        &trans          &trans
 &trans  &trans  &trans  &trans  &trans      &trans        &trans        &trans        &bt BT_CLR_ALL  &bt BT_CLR
                 &trans  &trans  &trans      &bootloader   &trans        &trans
