@@ -10,7 +10,8 @@
 //   left pinky column (hold): Q / A = ALT / CMD, and the same positions in NUM
 //   SHIFT is only on the right thumb (for SKK), and it stays SHIFT in NUM
 //   combos (BASE only): W+E=TAB, L+;=', .+/=\, M+,=+
-// While the trackpad is touched (MOUSE layer), the inner right thumb is a left click.
+// While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
+// The middle right thumb stays SHIFT for shift-click.
 // Layer indexes match moNa2. boards/shields/toucan/toucan.dtsi refers to MOUSE (5) and SCROLL (6).
 //
 // Key positions:
@@ -140,7 +141,7 @@
 &trans  &trans  &trans  &trans  &trans      &trans  &trans    &trans    &trans  &trans
 &trans  &trans  &trans  &trans  &trans      &trans  &trans    &trans    &trans  &trans
 &trans  &trans  &trans  &trans  &trans      &trans  &trans    &trans    &trans  &trans
-                &trans  &trans  &trans      &mkp MB1  &trans    &trans
+                &trans  &trans  &trans      &mkp MB1  &trans    &mkp MB2
             >;
         };
 
