@@ -1,7 +1,6 @@
 layout: {zmk_keyboard: toucan}
 layers:
   BASE:
-  - TAB
   - Q
   - W
   - E
@@ -12,9 +11,7 @@ layers:
   - {t: I, h: MOUSE}
   - O
   - P
-  - {t: '`', h: BT}
-  - LEFT COMMAND
-  - A
+  - {t: A, h: NUM}
   - S
   - D
   - F
@@ -24,9 +21,7 @@ layers:
   - K
   - L
   - {t: ;, h: NAV}
-  - ''''
-  - LEFT ALT
-  - {t: Z, h: LEFT SHIFT}
+  - Z
   - X
   - C
   - V
@@ -36,15 +31,13 @@ layers:
   - ','
   - .
   - {t: /, h: SCROLL}
-  - \
   - {t: ESC, h: LEFT CONTROL}
-  - {t: SPACE, h: NUM}
-  - {t: INT MUHENKAN, h: NAV}
+  - {t: SPACE, h: LEFT ALT}
+  - LEFT COMMAND
   - '-'
   - LEFT SHIFT
-  - +
+  - {t: '`', h: BT}
   FN:
-  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -55,8 +48,6 @@ layers:
   - F3
   - F4
   - F5
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -75,11 +66,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - F11
   - F12
+  - F11
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -87,7 +75,6 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   NUM:
-  - {t: ▽, type: trans}
   - '-'
   - '7'
   - '8'
@@ -98,9 +85,7 @@ layers:
   - '~'
   - (
   - )
-  - '='
-  - {t: ▽, type: trans}
-  - /
+  - {type: held}
   - '4'
   - '5'
   - '6'
@@ -110,33 +95,27 @@ layers:
   - '#'
   - $
   - '%'
-  - _
-  - {t: ▽, type: trans}
-  - {t: '0', h: LEFT SHIFT}
+  - /
   - '1'
   - '2'
   - '3'
-  - .
+  - '0'
   - '['
   - ']'
   - '{'
   - '}'
   - \
-  - '|'
   - {t: ▽, type: trans}
-  - {type: held}
+  - LEFT ALT
   - {t: ▽, type: trans}
+  - _
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '='
   NAV:
-  - {t: ▽, type: trans}
   - ESCAPE
   - Ctl+Sft+TAB
   - UP ARROW
   - Ctl+TAB
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -153,8 +132,6 @@ layers:
   - UP ARROW
   - RIGHT ARROW
   - {type: held}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - LEFT SHIFT
   - Gui+Sft+LEFT ARROW
   - {t: ▽, type: trans}
@@ -171,11 +148,9 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   BT:
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - '&bootloader'
+  - '&studio_unlock'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -184,7 +159,6 @@ layers:
   - {t: BT, h: '2'}
   - {t: BT, h: '3'}
   - {t: BT, h: '4'}
-  - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -203,18 +177,14 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - BT CLR
   - BT CLR ALL
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - BT CLR
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '&bootloader'
+  - {t: ▽, type: trans}
+  - {type: held}
   MOUSE:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -223,8 +193,22 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -236,28 +220,8 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '&mkp MB1'
+  - {t: ▽, type: trans}
   - '&mkp MB2'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   SCROLL:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -288,11 +252,6 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -300,4 +259,16 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+combos:
+- p: [0, 1]
+  k: TAB
+  l: [BASE]
+- p: [18, 19]
+  k: ''''
+  l: [BASE]
+- p: [19, 29]
+  k: \
+  l: [BASE]
+- p: [26, 27]
+  k: +
+  l: [BASE]
