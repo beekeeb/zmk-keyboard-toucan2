@@ -7,7 +7,8 @@
 // The 30 letter keys match moNa2. moNa2 keys without a position here go to the thumbs and combos:
 //   left thumbs:  CTRL/ESC, SPACE (layer 2), MUHENKAN (layer 3)
 //   right thumbs: MINUS, SHIFT, GRAVE (layer 4)
-//   combos (BASE only): W+E=TAB, S+D=CMD, X+C=ALT, L+;=', .+/=\, M+,=+
+//   left pinky column (hold): Q / A / Z = ALT / CMD / SHIFT, and the same positions in NUM
+//   combos (BASE only): W+E=TAB, L+;=', .+/=\, M+,=+
 // Layer indexes match moNa2. boards/shields/toucan/toucan.dtsi refers to MOUSE (5) and SCROLL (6).
 //
 // Key positions:
@@ -27,6 +28,19 @@
 };
 
 / {
+    behaviors {
+        // Mod-tap for the letter keys. It stays a letter while typing fast.
+        hm: home_row_mod {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
@@ -38,21 +52,7 @@
             layers = <0>;
         };
 
-        combo_cmd {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <150>;
-            key-positions = <11 12>;
-            bindings = <&kp LEFT_COMMAND>;
-            layers = <0>;
-        };
 
-        combo_alt {
-            timeout-ms = <50>;
-            require-prior-idle-ms = <150>;
-            key-positions = <21 22>;
-            bindings = <&kp LEFT_ALT>;
-            layers = <0>;
-        };
 
         combo_sqt {
             timeout-ms = <50>;
@@ -85,9 +85,9 @@
         default_layer {
             display-name = "BASE";
             bindings = <
-&kp Q             &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &lt 5 I    &kp O    &kp P
-&kp A             &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &lt 3 SEMI
-&mt LEFT_SHIFT Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &lt 6 SLASH
+&hm LEFT_ALT Q     &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &lt 5 I    &kp O    &kp P
+&hm LEFT_COMMAND A &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &lt 3 SEMI
+&mt LEFT_SHIFT Z   &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &lt 6 SLASH
       &mt LEFT_CONTROL ESC  &lt 2 SPACE  &lt 3 INT_MUHENKAN      &kp MINUS  &kp LEFT_SHIFT  &lt 4 GRAVE
             >;
         };
@@ -105,9 +105,9 @@
         layer_2 {
             display-name = "NUM";
             bindings = <
-&kp MINUS          &kp N7  &kp N8  &kp N9  &kp PLUS          &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
-&kp SLASH          &kp N4  &kp N5  &kp N6  &kp ASTERISK      &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
-&mt LEFT_SHIFT N0  &kp N1  &kp N2  &kp N3  &kp PERIOD        &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSLASH
+&mt LEFT_ALT MINUS      &kp N7  &kp N8  &kp N9  &kp PLUS          &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
+&mt LEFT_COMMAND SLASH  &kp N4  &kp N5  &kp N6  &kp ASTERISK      &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
+&mt LEFT_SHIFT N0       &kp N1  &kp N2  &kp N3  &kp PERIOD        &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSLASH
                            &trans  &trans  &trans            &kp UNDERSCORE    &kp EQUAL          &kp PIPE
             >;
         };
