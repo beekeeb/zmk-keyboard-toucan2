@@ -5,10 +5,10 @@
 
 // Layout ported from zmk-config-moNa2-v2 (config/mona2.keymap) for the 36-key Toucan2.
 // The 30 letter keys match moNa2. moNa2 keys without a position here go to the thumbs and combos:
-//   left thumbs:  CTRL/ESC, SPACE, CMD (ALT in NUM)
+//   left thumbs:  CTRL/ESC, SPACE (hold: ALT, ALT in NUM), CMD
 //   right thumbs: MINUS, SHIFT, GRAVE (layer 4)
 //   Z (hold) enters NUM, so CMD/ALT + numbers can be typed with the left hand only
-//   Q (hold) is ALT for letters
+//   ALT + NUM is SPACE (hold) + Z (hold), e.g. for AeroSpace
 //   SHIFT is only on the right thumb (for SKK), and it stays SHIFT in NUM
 //   combos (BASE only): W+E=TAB, L+;=', .+/=\, M+,=+
 // While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
@@ -100,10 +100,10 @@
         default_layer {
             display-name = "BASE";
             bindings = <
-&hm LEFT_ALT Q     &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &lt 5 I    &kp O    &kp P
+&kp Q              &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &lt 5 I    &kp O    &kp P
 &kp A              &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &lt 3 SEMI
 &hl 2 Z            &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &lt 6 SLASH
-      &mt LEFT_CONTROL ESC  &kp SPACE  &kp LEFT_COMMAND      &kp MINUS  &kp LEFT_SHIFT  &lt 4 GRAVE
+      &mt LEFT_CONTROL ESC  &hm LEFT_ALT SPACE  &kp LEFT_COMMAND      &kp MINUS  &kp LEFT_SHIFT  &lt 4 GRAVE
             >;
         };
 
