@@ -8,9 +8,9 @@
 //   left thumbs:  CTRL/ESC, SPACE (hold: ALT, ALT in NUM), CMD
 //   right thumbs: MINUS, SHIFT, GRAVE (layer 4)
 //   A (hold) enters NUM, so CMD/ALT + numbers can be typed with the left hand only
-//   ALT + NUM is SPACE (hold) + A (hold), e.g. for AeroSpace
+//   ALT + NUM (e.g. for AeroSpace): hold A first, then the middle left thumb is ALT in NUM
 //   SHIFT is only on the right thumb (for SKK), and it stays SHIFT in NUM
-//   combos (BASE only): W+E=TAB, L+;=', .+/=\, M+,=+
+//   combos (BASE only, on pairs that are rarely typed in a row): Q+W=TAB, L+;=', ;+/ (vertical)=\, M+,=+
 // While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
 // The middle right thumb stays SHIFT for shift-click.
 // BT layer: W unlocks ZMK Studio, Q is the left half's bootloader, the inner right thumb is the right half's bootloader.
@@ -64,12 +64,10 @@
         combo_tab {
             timeout-ms = <50>;
             require-prior-idle-ms = <150>;
-            key-positions = <1 2>;
+            key-positions = <0 1>;
             bindings = <&kp TAB>;
             layers = <0>;
         };
-
-
 
         combo_sqt {
             timeout-ms = <50>;
@@ -82,7 +80,7 @@
         combo_backslash {
             timeout-ms = <50>;
             require-prior-idle-ms = <150>;
-            key-positions = <28 29>;
+            key-positions = <19 29>;
             bindings = <&kp BACKSLASH>;
             layers = <0>;
         };
