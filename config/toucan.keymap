@@ -14,6 +14,8 @@
 // While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
 // The middle right thumb stays SHIFT for shift-click.
 // BT layer: W unlocks ZMK Studio, Q is the left half's bootloader, the inner right thumb is the right half's bootloader.
+// moNa2 changes volume (BASE, NAV) and brightness (BT) with its encoder. Toucan2 has no encoder, so these are keys:
+//   NAV (hold ;): U = volume down, I = volume up.  BT: E = brightness down, R = brightness up.
 // Layer indexes match moNa2. boards/shields/toucan/toucan.dtsi refers to MOUSE (5) and SCROLL (6).
 //
 // Key positions:
@@ -130,7 +132,7 @@
         layer_3 {
             display-name = "NAV";
             bindings = <
-&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans       &trans          &kp C_BRI_DN    &kp C_BRI_UP  &trans           &trans
+&kp ESCAPE      &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans       &trans          &kp C_VOL_DN    &kp C_VOL_UP  &trans           &trans
 &kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &trans
 &kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans          &kp LG(LS(RIGHT_ARROW))  &trans       &trans          &trans          &trans        &trans           &trans
                                         &trans          &trans                   &trans       &trans          &trans          &trans
@@ -140,7 +142,7 @@
         layer_4 {
             display-name = "BT";
             bindings = <
-&bootloader  &studio_unlock  &trans  &trans  &trans      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4
+&bootloader  &studio_unlock  &kp C_BRI_DN  &kp C_BRI_UP  &trans      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4
 &trans  &trans  &trans  &trans  &trans      &trans        &trans        &trans        &trans          &trans
 &trans  &trans  &trans  &trans  &trans      &trans        &trans        &trans        &bt BT_CLR_ALL  &bt BT_CLR
                 &trans  &trans  &trans      &bootloader   &trans        &trans
