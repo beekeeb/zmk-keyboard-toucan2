@@ -21,7 +21,7 @@ layers:
   - K
   - L
   - {t: ;, h: NAV}
-  - Z
+  - {t: Z, h: LEFT COMMAND}
   - X
   - C
   - V
