@@ -10,6 +10,7 @@
 //   A (hold) enters NUM, so CMD/ALT + numbers can be typed with the left hand only
 //   ALT + NUM (e.g. for AeroSpace): hold A first, then the middle left thumb is ALT in NUM
 //   SHIFT is only on the right thumb (for SKK), and it stays SHIFT in NUM
+//   Z (hold) is CMD, so shortcuts such as browser back can be pressed without the CMD thumb
 //   combos (BASE only, on pairs that are rarely typed in a row): S+D=TAB, D+F=Shift+TAB, L+;=', ;+/ (vertical)=\, M+,=+
 // While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
 // The middle right thumb stays SHIFT for shift-click.
@@ -113,7 +114,7 @@
             bindings = <
 &kp Q              &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &lt 5 I    &kp O    &kp P
 &hl 2 A            &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &lt 3 SEMI
-&kp Z              &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &lt 6 SLASH
+&hm LEFT_COMMAND Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &lt 6 SLASH
       &mt LEFT_CONTROL ESC  &hm LEFT_ALT SPACE  &kp LEFT_COMMAND      &kp MINUS  &kp LEFT_SHIFT  &lt 4 GRAVE
             >;
         };
