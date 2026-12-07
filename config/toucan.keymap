@@ -9,7 +9,7 @@
 //   right thumbs: MINUS, SHIFT, GRAVE (layer 4)
 //   A (hold) is ALT. ALT + NUM (e.g. for AeroSpace): hold A, then hold SPACE
 //   SHIFT is only on the right thumb (for SKK), and it stays SHIFT in NUM
-//   combos (BASE only, on pairs that are rarely typed in a row): Q+W=TAB, L+;=', ;+/ (vertical)=\, M+,=+
+//   combos (BASE only, on pairs that are rarely typed in a row): S+D=TAB, D+F=Shift+TAB, L+;=', ;+/ (vertical)=\, M+,=+
 // While the trackpad is touched (MOUSE layer), the inner right thumb is a left click and the outer one is a right click.
 // The middle right thumb stays SHIFT for shift-click.
 // BT layer: W unlocks ZMK Studio, Q is the left half's bootloader, the inner right thumb is the right half's bootloader.
@@ -62,11 +62,20 @@
     combos {
         compatible = "zmk,combos";
 
+        // Tab and Shift+Tab match Conductor (S+D, D+F). A short timeout keeps fast "ds" and "fd" as letters.
         combo_tab {
-            timeout-ms = <50>;
+            timeout-ms = <20>;
             require-prior-idle-ms = <150>;
-            key-positions = <0 1>;
+            key-positions = <11 12>;
             bindings = <&kp TAB>;
+            layers = <0>;
+        };
+
+        combo_shift_tab {
+            timeout-ms = <20>;
+            require-prior-idle-ms = <150>;
+            key-positions = <12 13>;
+            bindings = <&kp LS(TAB)>;
             layers = <0>;
         };
 
