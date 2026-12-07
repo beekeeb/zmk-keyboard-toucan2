@@ -118,8 +118,8 @@ layers:
   - Ctl+TAB
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - BRI DN
-  - BRI UP
+  - VOL DN
+  - VOL UP
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - HOME
@@ -151,8 +151,8 @@ layers:
   BT:
   - '&bootloader'
   - '&studio_unlock'
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - BRI DN
+  - BRI UP
   - {t: ▽, type: trans}
   - {t: BT, h: '0'}
   - {t: BT, h: '1'}
@@ -260,8 +260,11 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
 combos:
-- p: [0, 1]
+- p: [11, 12]
   k: TAB
+  l: [BASE]
+- p: [12, 13]
+  k: Sft+TAB
   l: [BASE]
 - p: [18, 19]
   k: ''''
