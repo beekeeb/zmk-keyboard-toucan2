@@ -1,0 +1,17 @@
+parse_config:
+  mark_alternate_layer_activators: true
+  raw_binding_map:
+    "&caps_tap": Caps
+    "&kp MEH_KEY": Meh
+    "&kp HYPR_KEY": Hyper
+    "&mt MEH_KEY DEL": {t: Del, h: Meh}
+    "&mkp LCLK": L Click
+    "&mkp RCLK": R Click
+    "&mkp MCLK": M Click
+    "&bt BT_SEL 0": BT 0
+    "&bt BT_SEL 1": BT 1
+    "&bt BT_SEL 2": BT 2
+    "&bt BT_SEL 3": BT 3
+    "&bt BT_SEL 4": BT 4
+    "&bootloader": Boot
+    "&sys_reset": Reset

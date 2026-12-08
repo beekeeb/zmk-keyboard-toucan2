@@ -54,6 +54,21 @@ Other trackpad gestures, driver sensitivity, scroll scaling, split transport,
 display, and power settings remain the Toucan2 defaults. The default shield keymap
 remains available when no personal keymap is supplied.
 
+## Keymap diagram
+
+![Toucan2 keymap showing all seven layers](docs/toucan-keymap.svg)
+
+For dual-function keys, the center label is the tap action and the bottom label
+is the hold action. Pink keys show where to hold to enter each layer. The
+`▽` symbol marks a transparent key that inherits its binding from a lower layer.
+
+Regenerate the diagram from the repository root with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) 0.23.0.
+
+```sh
+keymap -c docs/keymap-drawer.yaml parse -z config/toucan.keymap |
+  keymap -c docs/keymap-drawer.yaml draw -j config/toucan.json -o docs/toucan-keymap.svg -
+```
+
 # Verification
 
 GitHub Actions builds all three entries in `build.yaml` on push and pull request:
