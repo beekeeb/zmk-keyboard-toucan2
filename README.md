@@ -13,17 +13,17 @@
 
 `config/toucan.keymap` carries the Corne v4 bindings, including home-row mods
 (balanced, 200 ms tapping term, 175 ms quick tap, 125 ms prior idle), modifier
-aliases, and all six layers in their original order:
+aliases, the six original Corne v4 layers, and a Mouse layer.
 
-| Index | Layer | Hold from Base |
-| --- | --- | --- |
-| 0 | Base | Default |
-| 1 | Symbols | Enter or Space |
-| 2 | Numbers | G or H |
-| 3 | Functions | T or Y |
-| 4 | Navigation | Caps Lock |
-| 5 | Misc/BT | Z or period |
-| 6 | Mouse | Tab |
+| Index | Layer | Display name | Hold from Base |
+| --- | --- | --- | --- |
+| 0 | Base | `BAS` | Default |
+| 1 | Symbols | `SYM` | Enter or Space |
+| 2 | Numbers | `NUM` | G or H |
+| 3 | Functions | `FUN` | T or Y |
+| 4 | Navigation | `NAV` | Caps Lock |
+| 5 | General | `GEN` | Z or period |
+| 6 | Mouse | `PTR` | Tab |
 
 The Caps Lock/Navigation thumb key uses a dedicated hold-tap: a tap sends
 Caps Lock with a 100 ms key-down duration to accommodate macOS's short-press

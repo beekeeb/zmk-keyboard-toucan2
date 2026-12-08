@@ -70,7 +70,7 @@
         compatible = "zmk,keymap";
 
         base_layer {
-            display-name = "Base";
+            display-name = "BAS";
 // ---------------------------------------------------------------------------------------------------------------------------------
 // |      |  ESC       |  W         |  E         |  R         |  T (LT3)   |   |  Y (LT3)   |  U         |  I         |  O         |  BSPC      |      |
 // |      |  A (GUI)   |  S (SFT)   |  D (CTL)   |  F (ALT)   |  G (LT2)   |   |  H (LT2)   |  J (ALT)   |  K (CTL)   |  L (SFT)   |  P (GUI)   |      |
@@ -85,7 +85,7 @@
         };
 
         symbols_layer {
-            display-name = "Symbols";
+            display-name = "SYM";
 // ---------------------------------------------------------------------------------------------------------------------------------
 // |      |  +         |  |         |  ?         |  _         |  "         |   |  !         |  @         |  #         |  $         |  :         |      |
 // |      |  = (CTL)   |  \         |  /         |  -         |  '         |   |  %         |  ^         |  &         |  *         |  ; (CTL)   |      |
@@ -100,7 +100,7 @@
         };
 
         numbers_layer {
-            display-name = "Numbers";
+            display-name = "NUM";
 // ---------------------------------------------------------------------------------------------------------------------------------
 // |      |            |  7         |  8         |  9         |            |   |            |            |            |            |            |      |
 // |      |  GUI       |  4 (SFT)   |  5 (CTL)   |  6 (ALT)   |            |   |            |  RALT      |  RCTL      |  RSFT      |  RGUI      |      |
@@ -115,7 +115,7 @@
         };
 
         functions_layer {
-            display-name = "Functions";
+            display-name = "FUN";
 // ---------------------------------------------------------------------------------------------------------------------------------
 // |      |  F12       |  F7        |  F8        |  F9        |            |   |            |            |            |            |            |      |
 // |      |  F11 (GUI) |  F4 (SFT)  |  F5 (CTL)  |  F6 (ALT)  |            |   |  MUTE      |  VOL- (ALT)|  VOL+ (CTL)|  RSFT      |  RGUI      |      |
@@ -130,7 +130,7 @@
         };
 
         navigation_layer {
-            display-name = "Navigation";
+            display-name = "NAV";
 // ---------------------------------------------------------------------------------------------------------------------------------
 // |      |  GUI+CTL   |            |            |            |            |   |  HOME      |  PG_DN     |  PG_UP     |  END       |            |      |
 // |      |  LGUI      |  LSHFT     |  LCTRL     |  LALT      |            |   |  LEFT      |  DOWN      |  UP        |  RIGHT     |            |      |
@@ -145,7 +145,7 @@
         };
 
         misc_layer {
-            display-name = "Misc/BT";
+            display-name = "GEN";
 // ---------------------------------------------------------------------------------------------------------------------------------
 // |      |  BT_SEL 0  |  BT_SEL 1  |  BT_SEL 2  |  BT_SEL 3  |  BT_SEL 4  |   |            |            |            |            |            |      |
 // |      |  BT_CLR    |  BT_CLR_ALL|  OUT_TOG   |  OUT_BLE   |  OUT_USB   |   |            |            |            |            |            |      |
@@ -161,7 +161,7 @@
 
         // Hold the Tab thumb key for Dilemma-style mouse buttons and modifiers.
         mouse {
-            display-name = "MOU";
+            display-name = "PTR";
             bindings = <
                 &none &kp MEH_KEY  &kp HYPR_KEY &none        &none     &none       &none &none &none &none &none &none
                 &none &kp CTRLSHFT &mkp RCLK    &kp LCTRL    &mkp LCLK &mkp MCLK   &none &none &none &none &none &none
