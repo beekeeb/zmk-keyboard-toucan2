@@ -5,59 +5,66 @@
 #include <dt-bindings/zmk/pointing.h>
 
 #define BASE 0
-#define NAV  1
+#define NUM  1
 #define SYM  2
-#define ADJ  3
+#define NAV  3
+#define MOU  4
+#define ALT  7
+
+// Match the Vial config: 200 ms tapping term and Permissive Hold.
+&mt {
+    flavor = "balanced";
+    tapping-term-ms = <200>;
+    quick-tap-ms = <200>;
+};
+
+&lt {
+    flavor = "balanced";
+    tapping-term-ms = <200>;
+    quick-tap-ms = <200>;
+};
 
 / {
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        tri_layer {
-            if-layers = <1 2>;
-            then-layer = <3>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
         base {
             display-name = "BASE";
             bindings = <
-                &kp TAB   &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
-                &kp LCTRL &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
-                &kp LSHFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
-                                &kp LGUI &mo 1 &kp SPACE   &kp RET &mo 2 &kp RALT
+                &kp ESC      &kp Q        &lt NAV W    &lt SYM E     &lt NUM R     &kp T        &to ALT      &kp Y          &lt NUM U     &lt SYM I     &lt NAV O     &kp P
+                &kp LC(V)    &mt LSHFT A  &mt RALT S   &mt LCTRL D   &mt LGUI F    &kp G        &kp CAPSLOCK &kp H          &mt LGUI J    &mt LCTRL K   &mt RALT L    &mt LSHFT SEMI
+                &kp LC(C)    &kp Z        &kp X        &kp C         &kp V         &kp B        &none        &kp N          &kp M         &kp COMMA     &kp DOT       &kp FSLH
+                                            &none       &kp BSPC     &gresc         &kp RET     &kp SPACE    &mo NAV
             >;
         };
 
-        nav {
-            display-name = "NAV";
+        num {
+            display-name = "NUM";
             bindings = <
-                &kp TAB     &kp N1          &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
-                &bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
-                &kp LSHFT   &studio_unlock  &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
-                                                &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
+                &none &kp RG(N1) &kp RG(N2) &kp RG(N3)  &kp RG(N4) &kp RG(N5)   &none &kp KP_PLUS  &kp N7 &kp N8 &kp N9 &kp KP_MULTIPLY
+                &none &none      &none      &kp TAB     &none      &none        &none &kp KP_MINUS &kp N4 &kp N5 &kp N6 &kp KP_SLASH
+                &none &none      &none      &kp LS(TAB) &none      &none        &none &kp KP_EQUAL &kp N1 &kp N2 &kp N3 &kp DOT
+                                    &none   &none       &none                     &none &none        &none
             >;
         };
 
         sym {
             display-name = "SYM";
             bindings = <
-                &kp TAB   &kp EXCL &kp AT &kp HASH &kp DLLR &kp PRCNT   &kp CARET &kp AMPS  &kp KP_MULTIPLY &kp LPAR &kp RPAR &kp BSPC
-                &kp LCTRL &trans   &trans &trans   &trans   &trans      &kp MINUS &kp EQUAL &kp LBKT        &kp RBKT &kp BSLH &kp GRAVE
-                &kp LSHFT &trans   &trans &trans   &trans   &trans      &kp UNDER &kp PLUS  &kp LBRC        &kp RBRC &kp PIPE &kp TILDE
-                                          &kp LGUI &trans   &kp SPACE   &kp RET   &trans    &kp RALT
+                &none &kp LS(N1) &kp LS(N2) &kp LS(N3)   &kp LS(N4) &kp LS(EQUAL)   &none &kp LS(SQT) &kp MINUS      &kp LBKT      &kp RBKT      &kp BSLH
+                &none &kp LS(N5) &kp LS(N6) &kp LS(N7)   &kp LS(N8) &kp EQUAL       &none &kp GRAVE   &kp LS(N9)     &kp LS(LBKT)  &kp LS(RBKT)  &kp LS(N0)
+                &none &none      &none      &none        &kp LS(GRAVE) &none        &none &kp SQT     &kp LS(MINUS)  &kp LS(COMMA) &kp LS(DOT)   &kp LS(BSLH)
+                                    &none   &none        &none                        &none &none       &none
             >;
         };
 
-        adj {
-            display-name = "ADJ";
+        nav {
+            display-name = "NAV";
             bindings = <
-                &mo TAB   &trans &kp F7 &kp F8 &kp F9 &kp F12   &kp C_VOL_DN &kp C_MUTE  &kp C_VOL_UP &trans &trans &kp BSPC
-                &kp LCTRL &trans &kp F4 &kp F5 &kp F6 &kp F11   &trans       &trans      &trans       &trans &trans &trans
-                &bt LSHFT &trans &kp F1 &kp F2 &kp F3 &kp F10   &trans       &trans      &trans       &trans &trans &trans
-                                   &kp LGUI &mo NAV &kp SPACE   &kp RET &mo 2 &kp RALT
+                &studio_unlock &kp N1      &kp N2        &kp N3        &kp N4        &kp N5        &none &kp N6   &kp N7          &kp N8          &kp N9          &kp N0
+                &bt BT_CLR     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &none &kp LEFT &mt LGUI DOWN   &mt LCTRL UP    &mt RALT RIGHT  &kp LSHFT
+                &kp DEL        &kp F1      &kp F2        &kp F3        &kp F4        &kp F5        &none &kp F6   &kp F7          &kp F8          &kp F9          &kp F10
+                                                  &none      &none       &none                       &none &kp F11 &kp F12
             >;
         };
 
@@ -72,11 +79,21 @@
         };
 
         extra_2 {
-                status = "reserved";
+            status = "reserved";
         };
 
         extra_3 {
-                status = "reserved";
+            status = "reserved";
+        };
+
+        alt {
+            display-name = "ALT";
+            bindings = <
+                &kp ESC   &kp N1 &kp N2 &kp N3 &kp N4 &kp N5        &to BASE &kp Y &kp U &kp I     &kp O   &kp P
+                &kp TAB   &kp Q  &kp W  &kp E  &kp R  &kp T         &trans   &kp H &kp J &kp K     &kp L   &kp SEMI
+                &kp LSHFT &kp A  &kp S  &kp D  &kp F  &kp G         &none    &kp N &kp M &kp COMMA &kp DOT &kp FSLH
+                                    &kp LCTRL &kp SPACE &kp LALT    &trans   &trans &trans
+            >;
         };
     };
 };
